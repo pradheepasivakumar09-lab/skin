@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CosmoCare 🌸 FINAL</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg,#dbeafe,#fbcfe8,#fcd5ce,#e0c3fc);
+    margin:0;
+}
+
+header {
+    text-align:center;
+    padding:20px;
+    background: linear-gradient(45deg,#a5b4fc,#f9a8d4,#fdba74);
+    color:white;
+    font-family:'Pacifico',cursive;
+}
+
+.container {
+    width:70%;
+    margin:20px auto;
+    background:rgba(255,255,255,0.8);
+    padding:20px;
+    border-radius:20px;
+}
+
+h2 { color:#7c3aed; }
+
+button {
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border:none;
+    border-radius:10px;
+    background: linear-gradient(45deg,#93c5fd,#f9a8d4);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.box, .card {
+    margin-top:10px;
+    padding:10px;
+    border-radius:10px;
+    background:#fdf4ff;
+}
+
+input, select {
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border-radius:8px;
+    border:none;
+}
+
+.chat {
+    background:#fbcfe8;
+    padding:10px;
+    border-radius:10px;
+    margin-top:5px;
+}
+
+video {
+    width:100%;
+    border-radius:10px;
+    margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🌸 CosmoCare AI</h1>
+<p>Smart Skin System ✨</p>
+</header>
+
+<div class="container">
+
+<!-- Skin -->
+<h2>🔍 Skin Analysis</h2>
+<select id="skinType">
+<option value="oily">Oily</option>
+<option value="dry">Dry</option>
+<option value="combination">Combination</option>
+<option value="sensitive">Sensitive</option>
+</select>
+
+<select id="concern">
+<option value="acne">Acne</option>
+<option value="darkspots">Dark Spots</option>
+<option value="aging">Aging</option>
+<option value="dull">Dull Skin</option>
+</select>
+
+<button onclick="analyzeSkin()">Analyze</button>
+<div id="result" class="box"></div>
+
+<!-- Day/Night -->
+<h2>🌞 Day Routine</h2>
+<button onclick="dayRoutine()">Get Day Routine</button>
+<div id="dayRes" class="box"></div>
+
+<h2>🌙 Night Routine</h2>
+<button onclick="nightRoutine()">Get Night Routine</button>
+<div id="nightRes" class="box"></div>
+
+<!-- Glow -->
+<h2>✨ Glow Tips</h2>
+<button onclick="glowTips()">Get Tips</button>
+<div id="glowRes" class="box"></div>
+
+<!-- Remedies -->
+<h2>🌿 Remedies</h2>
+<button onclick="remedies()">Get Remedy</button>
+<div id="remedyRes" class="box"></div>
+
+<!-- Ingredient -->
+<h2>🧪 Ingredient Analyzer</h2>
+<input id="ingredientInput" placeholder="Enter ingredient">
+<button onclick="checkIngredient()">Analyze</button>
+<div id="ingredientRes" class="box"></div>
+
+<!-- Products -->
+<h2>🧴 Product Recommendation</h2>
+<button onclick="recommendProducts()">Recommend</button>
+<div id="productRes"></div>
+
+<!-- Color Theory -->
+<h2>🎨 Skin Tone Color Guide</h2>
+<select id="skinTone">
+<option value="fair">Fair</option>
+<option value="medium">Medium</option>
+<option value="dark">Dark</option>
+</select>
+<button onclick="colorGuide()">Get Color Tips</button>
+<div id="colorRes" class="box"></div>
+
+<!-- CAMERA SCANNER -->
+<h2>📷 Skin Scanner</h2>
+<video id="video" autoplay></video>
+<button onclick="startCamera()">Start Camera</button>
+<button onclick="captureImage()">Scan Skin</button>
+
+<canvas id="canvas" style="display:none;"></canvas>
+<div id="scanResult" class="box"></div>
+
+<!-- Chatbot -->
+<h2>💬 Chatbot</h2>
+<input id="chatInput" placeholder="Ask skincare...">
+<button onclick="chatBot()">Send</button>
+<div id="chatBox"></div>
+
+</div>
+
+<script>
+
+// Skin Analysis
+function analyzeSkin(){
+ let s = skinType.value;
+ let c = concern.value;
+ result.innerHTML = `✨ ${s} skin with ${c}`;
+}
+
+// Day Routine
+function dayRoutine(){
+ dayRes.innerHTML = "Cleanser → Toner → Vitamin C → Moisturizer → SPF ☀️";
+}
+
+// Night Routine
+function nightRoutine(){
+ nightRes.innerHTML = "Cleanser → Serum → Retinol → Moisturizer 🌙";
+}
+
+// Glow Tips
+function glowTips(){
+ glowRes.innerHTML = "💧 Water + 😴 Sleep + 🧴 SPF + 🍎 Fruits = Glow ✨";
+}
+
+// Remedies
+function remedies(){
+ remedyRes.innerHTML = "🍯 Honey mask<br>🌿 Aloe vera<br>🥒 Cucumber cooling";
+}
+
+// Ingredient Analyzer
+function checkIngredient(){
+ let i = ingredientInput.value.toLowerCase();
+ let msg = "Safe ingredient ✅";
+
+ if(i.includes("paraben")) msg = "❌ Harmful";
+ else if(i.includes("alcohol")) msg = "⚠️ Drying";
+ else if(i.includes("salicylic")) msg = "✅ Good for acne";
+ else if(i.includes("niacinamide")) msg = "✨ Brightening";
+
+ ingredientRes.innerHTML = msg;
+}
+
+// Product Recommendation
+function recommendProducts(){
+ let s = skinType.value;
+ let msg = "";
+
+ if(s==="oily") msg="Gel cleanser + Niacinamide serum";
+ else if(s==="dry") msg="Hyaluronic acid + Moisturizer";
+ else if(s==="sensitive") msg="Aloe vera + Gentle cleanser";
+ else msg="Basic skincare";
+
+ productRes.innerHTML = `<div class="card">${msg}</div>`;
+}
+
+// Color Theory
+function colorGuide(){
+ let tone = skinTone.value;
+ let msg="";
+
+ if(tone==="fair") msg="🌸 Pink, Peach";
+ else if(tone==="medium") msg="💄 Coral, Rose";
+ else msg="🔥 Plum, Berry";
+
+ colorRes.innerHTML = msg;
+}
+
+// CAMERA
+let video = document.getElementById("video");
+let canvas = document.getElementById("canvas");
+
+function startCamera(){
+ navigator.mediaDevices.getUserMedia({video:true})
+ .then(stream => video.srcObject = stream)
+ .catch(() => alert("Camera access denied"));
+}
+
+function captureImage(){
+ let ctx = canvas.getContext("2d");
+ canvas.width = video.videoWidth;
+ canvas.height = video.videoHeight;
+
+ ctx.drawImage(video, 0, 0);
+
+ let results = [
+     "✨ Healthy Glow",
+     "💧 Oily Skin",
+     "🌵 Dry Skin",
+     "⚠️ Acne Detected",
+     "🌸 Smooth Skin"
+ ];
+
+ scanResult.innerHTML = results[Math.floor(Math.random()*results.length)];
+}
+
+// Chatbot
+function chatBot(){
+ let msg = chatInput.value.toLowerCase();
+ let reply="Basic skincare needed";
+
+ if(msg.includes("acne")) reply="Use salicylic acid";
+ else if(msg.includes("dry")) reply="Use moisturizer";
+ else if(msg.includes("glow")) reply="Vitamin C + SPF";
+
+ chatBox.innerHTML += `<div class="chat">💬 ${reply}</div>`;
+}
+
+</script>
+
+</body>
+</html>
